@@ -3,7 +3,7 @@ import {
 } from 'typeorm';
 import { User } from '../users/user.entity';
 
-@Entity('Notification')
+@Entity('notification')
 export class Notification {
   @PrimaryGeneratedColumn({ name: 'NotificationID' })
   notificationId: number;

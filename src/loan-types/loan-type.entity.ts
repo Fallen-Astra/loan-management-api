@@ -2,7 +2,7 @@ import { Check, Column, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeor
 import { Loan } from '../loans/loan.entity';
 import { decimalTransformer } from '../common/decimal.transformer';
 
-@Entity('LoanType')
+@Entity('loantype')
 @Check('CHK_LoanType_InterestRate', '`InterestRate` >= 0')
 @Check('CHK_LoanType_MaxTerm', '`MaxTermMonths` > 0')
 export class LoanType {

@@ -6,7 +6,7 @@ import { LoanType } from '../loan-types/loan-type.entity';
 import { RepaymentSchedule } from '../repayment-schedules/repayment-schedule.entity';
 import { decimalTransformer } from '../common/decimal.transformer';
 
-@Entity('Loan')
+@Entity('loan')
 @Check('CHK_Loan_Principal', '`PrincipalAmount` > 0')
 @Check('CHK_Loan_Term', '`TermMonths` > 0')
 export class Loan {

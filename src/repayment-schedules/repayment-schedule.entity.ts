@@ -5,7 +5,7 @@ import { Loan } from '../loans/loan.entity';
 import { Payment } from '../payments/payment.entity';
 import { decimalTransformer } from '../common/decimal.transformer';
 
-@Entity('RepaymentSchedule')
+@Entity('repaymentschedule')
 @Check('CHK_Schedule_AmountDue', '`AmountDue` > 0')
 export class RepaymentSchedule {
   @PrimaryGeneratedColumn({ name: 'ScheduleID' })

@@ -5,7 +5,7 @@ import { Role } from '../roles/role.entity';
 import { Loan } from '../loans/loan.entity';
 import { Notification } from '../notifications/notification.entity';
 
-@Entity('User')
+@Entity('user')
 export class User {
   @PrimaryGeneratedColumn({ name: 'UserID' })
   userId: number;

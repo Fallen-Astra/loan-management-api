@@ -3,6 +3,8 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
+import { AuthModule } from './auth/auth.module';
+import { UsersModule } from './users/users.module';
 import { Role } from './roles/role.entity';
 import { User } from './users/user.entity';
 import { LoanType } from './loan-types/loan-type.entity';
@@ -30,6 +32,8 @@ import { Notification } from './notifications/notification.entity';
     TypeOrmModule.forFeature([
       Role, User, LoanType, Loan, RepaymentSchedule, Payment, Notification,
     ]),
+    AuthModule,
+    UsersModule,
   ],
   controllers: [AppController],
   providers: [AppService],
