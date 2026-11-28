@@ -16,20 +16,28 @@ export class MailService {
   }
 
   async sendVerificationEmail(to: string, link: string): Promise<void> {
+    await this.send(
+      to,
+      'Verify your email - Loan Management System',
+      `Welcome! Please verify your email by opening this link:\n\n${link}\n\nThis link expires in 24 hours.`,
+      `Verification link for ${to}: ${link}`,
+    );
+  }
+
+  async sendNotificationEmail(to: string, subject: string, text: string): Promise<void> {
+    await this.send(to, subject, text, `Email to ${to} (${subject}): ${text}`);
+  }
+
+  private async send(to: string, subject: string, text: string, fallbackLog: string) {
     if (!this.transporter) {
-      this.logger.warn(`Mail not configured. Verification link for ${to}: ${link}`);
+      this.logger.warn(`Mail not configured. ${fallbackLog}`);
       return;
     }
     try {
-      await this.transporter.sendMail({
-        from: this.config.get<string>('MAIL_USER'),
-        to,
-        subject: 'Verify your email - Loan Management System',
-        text: `Welcome! Please verify your email by opening this link:\n\n${link}\n\nThis link expires in 24 hours.`,
-      });
+      await this.transporter.sendMail({ from: this.config.get<string>('MAIL_USER'), to, subject, text });
     } catch (error) {
       this.logger.error(`Failed to send email to ${to}: ${(error as Error).message}`);
-      this.logger.warn(`Verification link for ${to}: ${link}`);
+      this.logger.warn(fallbackLog);
     }
   }
 }

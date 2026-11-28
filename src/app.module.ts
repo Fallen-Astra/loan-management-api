@@ -5,6 +5,10 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './users/users.module';
+import { RolesModule } from './roles/roles.module';
+import { LoanTypesModule } from './loan-types/loan-types.module';
+import { LoansModule } from './loans/loans.module';
+import { PaymentsModule } from './payments/payments.module';
 import { Role } from './roles/role.entity';
 import { User } from './users/user.entity';
 import { LoanType } from './loan-types/loan-type.entity';
@@ -34,6 +38,10 @@ import { Notification } from './notifications/notification.entity';
     ]),
     AuthModule,
     UsersModule,
+    RolesModule,
+    LoanTypesModule,
+    LoansModule,
+    PaymentsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
